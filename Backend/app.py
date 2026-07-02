@@ -94,11 +94,11 @@ SCENES = [
         ),
         "physics_callouts":{
             "Surface Gravity k": "k = 2[1-q^2]^(1/2). As q approaches 1, k approaches zero. The black hole's gravitational 'Temperature' vanishes.",
-            "Meissner Gap": "Near Extremality,decoherence rate C(K)=L*Kappa with L=2.1895*10^(-4).Quantum coherence is preserved close to the horizon."
+            "Meissner Gap": "Near Extremality, decoherence rate C(K)=L*Kappa with L=2.1895*10^(-4).Quantum coherence is preserved close to the horizon."
         },
         "choices": [
-            {"id": "approach_slow", "label":"Slow your descent.Stay coherent as long as possible.","next_scene":2},
-            {"id":"approach_fast", "label":"Dive in.Embrace the horizon.", "next_scene":3},
+            {"id": "approach_slow", "label":"Slow your descent. Stay coherent as long as possible.","next_scene":2},
+            {"id":"approach_fast", "label":"Dive in. Embrace the horizon.", "next_scene":3},
         ],
     },
 
@@ -113,12 +113,12 @@ SCENES = [
         ),
         "physics_callouts": {
             "ergosphere analogue": (
-                "In RN spacetime,there is no ergosphere,but near-extremal charge creates an analogue"
+                "In RN spacetime,there is no ergosphere, but near-extremal charge creates an analogue"
                 "trapping zone where outgoing radiation is heavily suppressed."
             ),
             "Hawking radiation": (
                 "T_H = k/2pi.At extremality,k approaches zero, so T_H approaches zero."
-                "The black hole stops radiating.Quantum Information is frozen at the horizon."
+                "The black hole stops radiating. Quantum Information is frozen at the horizon."
             ),
         },
           "choices": [
@@ -146,7 +146,7 @@ SCENES = [
             ),
         },
         "choices": [
-            {"id": "resist_decoherence", "label":"Fight to maintain coherence.Encode yourself in a surface code.", "next_scene":6},
+            {"id": "resist_decoherence", "label":"Fight to maintain coherence. Encode yourself in a surface code.", "next_scene":6},
             {"id": "embrace_decoherence","label":"Let go.Become classical.", "next_scene":7},
             {"id": "sense_firewall", "label": "Something feels wrong at the horizon. Investigate.", "next_scene": 20},
         ],
@@ -159,7 +159,7 @@ SCENES = [
                  "The Hawking quanta carry faint imprints- [[soft hair]] on the horizon."
                  "Each escaping photon is entangled with a partner trapped inside."
                  "You begin to read the archive. The information is all here, encoded in [[Page time]] correlations. "
-                 "But something is off.One channel is missing."
+                 "But something is off. One channel is missing."
              ),
               "physics_callouts": {
             "soft hair": (
@@ -306,8 +306,8 @@ SCENES = [
             ),
         },
         "choices": [
-            {"id": "trust_unitarity", "label":"Trust unitarity.The information must escape somehow", "next_scene":14},
-            {"id": "embrace_purgatory","label":"Remain at the horizon.Neither lost nor free.", "next_scene":15},
+            {"id": "trust_unitarity", "label":"Trust unitarity. The information must escape somehow", "next_scene":14},
+            {"id": "embrace_purgatory","label":"Remain at the horizon. Neither lost nor free.", "next_scene":15},
         ],
     },
     {
@@ -529,7 +529,7 @@ SCENES = [
             ),
         },
         "choices": [
-            {"id": "return_to_bulk", "label": "Reconstruct yourself in the bulk.Return as a particle.", "next_scene": 10},
+            {"id": "return_to_bulk", "label": "Reconstruct yourself in the bulk. Return as a particle.", "next_scene": 10},
                        {"id": "stay_boundary",  "label": "Stay on the boundary. Become the CFT.", "next_scene": 22},
         ],
     },
