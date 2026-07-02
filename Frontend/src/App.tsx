@@ -16,6 +16,43 @@ import { Codex } from "./ui/Codex";
 import { UsernameModal } from "./ui/UsernameModal";
 
 
+function SceneProgress({ sceneId, act}: { sceneId: number, act?: number }) {
+  const actLabel = act === 1 ? "Act I - The Approach"
+  : act === 2 ? "Act II - The Descent"
+  : act === 3 ? "Act III - The Crisis"
+  : act === 4 ? "Act IV - The Resolution"
+  : null;
+
+  if (!actLabel) return null;
+
+  const actColor = act === 1 ? "#9fd8ff"
+  : act === 2 ? "#ffe6a8"
+  : act === 3 ? "#f87171"
+  : "#86efac";
+
+  return (
+    <div style={{ 
+      position: "fixed",
+        bottom: "max(env(safe-area-inset-bottom), 12px)",
+      right: "14px",
+      zIndex: 6,
+      padding: "0.35rem 0.7rem",
+      background: "rgba(8,12,20,0.55)",
+      border: `1px solid ${actColor}22`,
+      borderRadius: "999px",
+      fontSize: "0.6rem",
+      letterSpacing: "0.08em",
+      color: actColor,
+      opacity: 0.7,
+      pointerEvents: "none",
+      backdropFilter: "blur(6px)"
+    }}>
+      {actLabel}
+    </div>
+  );
+}
+
+
 function PhysicsSliderInline() {
   const { scene, physics } = useGameStore();
   const [q, setQ] = useState(0.99);
@@ -55,6 +92,18 @@ function PhysicsSliderInline() {
       </div>
     </div>
   );
+}
+
+function checkWebGL(): boolean {
+  try {
+    const canvas = document.createElement("canvas");
+    return !!(
+      window.WebGLRenderingContext && 
+      (canvas.getContext("webgl") || canvas.getContext("experimental-webgl"))
+    );
+  } catch {
+    return false;
+  }
 }
 
 export default function App() {
@@ -101,6 +150,46 @@ const [showUsernameModal, setShowUsernameModal] = useState(false);
       setShowUsernameModal(true);
     }
   }} />;
+
+  if ( launched && !checkWebGL()) {
+    return (
+      <div style={{
+        position: "fixed", inset: 0, 
+        display: "flex", alignItems: "center", justifyContent: "center",
+        flexDirection: "column", gap: "2rem",
+        padding: "2rem", 
+      }}>
+         <div style={{ fontSize: "1.2rem", fontWeight: 700, color: "#f0f4f8", textAlign: "center" }}>
+          Attention:WebGl is required!
+         </div>
+         <div style={{ fontSize: "0.85rem", color: "rgba(186,214,235,0.5)", textAlign: "center" }}>
+           Superposition uses WebGL for the 3D black hole simulation.
+          Your browser has WebGL disabled or unsupported.
+      </div>
+      <div style={{ fontSize: "0.85rem", color: "rgba(186,214,235,0.5)", textAlign: "center" }}>
+        Since we want everyone to enjoy this experience, please try the following:
+         Try Chrome or Firefox with hardware acceleration enabled.
+          On Chrome: Settings → System → Use hardware acceleration when available.
+        </div>
+
+        <a
+        href="https://superposition-alpha.vercel.app"
+        style={{
+          marginTop: "0.5rem",
+          padding: "0.7rem 1.4rem",
+          background: "rgba(125,211,252,0.12)",
+            border: "1px solid rgba(125,211,252,0.3)",
+            borderRadius: "999px",
+            color: "#7dd3fc",
+            fontSize: "0.82rem",
+            textDecoration: "none",
+        }}
+        >
+        Try reloading
+        </a>
+        </div>
+    );
+  }
 }
 
   return (
@@ -148,6 +237,8 @@ const [showUsernameModal, setShowUsernameModal] = useState(false);
       <TitleCard show={(scene?.id ?? 0) === 1} />
 
       <PhysicsSliderInline />
+
+      <SceneProgress sceneId={scene?.id ?? 1} act={scene?.act} />
 
       <div
         style={{
