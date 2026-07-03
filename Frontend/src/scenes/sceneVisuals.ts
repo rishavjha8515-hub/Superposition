@@ -18,6 +18,7 @@ export interface SceneVisualConfig {
 const base: SceneVisualConfig = {
     cameraDistance: 14,
     cameraHeight: 0.6,
+  lensStrength: 0.8,
     diskColor: "#ff8a3d",
     diskBrightness: 1.0,
     particleDensity: 0.4,
