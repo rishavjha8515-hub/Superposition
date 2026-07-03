@@ -153,6 +153,7 @@ const [showUsernameModal, setShowUsernameModal] = useState(false);
       setShowUsernameModal(true);
     }
   }} />;
+}
 
   if ( launched && !checkWebGL()) {
     return (
@@ -161,7 +162,7 @@ const [showUsernameModal, setShowUsernameModal] = useState(false);
         display: "flex", alignItems: "center", justifyContent: "center",
         flexDirection: "column", gap: "2rem",
         padding: "2rem", 
-      }}>
+      }}> 
          <div style={{ fontSize: "1.2rem", fontWeight: 700, color: "#f0f4f8", textAlign: "center" }}>
           Attention:WebGl is required!
          </div>
