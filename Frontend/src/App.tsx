@@ -112,6 +112,7 @@ export default function App() {
   const [activePuzzle, setActivePuzzle] = useState<"surface_code" | "page_curve" | "spin_turner" | null>(null);
   const [puzzleSolved, setPuzzleSolved] = useState<Record<number, boolean>>({});
   const [fadeIn, setFadeIn] = useState(true);
+  const [sceneScale, setSceneScale] = useState(1);
   const [muted, setMuted] = useState(false);
   const [showLeaderboard, setShowLeaderboard] = useState(false);
   const [showCodex, setShowCodex] = useState(false);
@@ -129,8 +130,9 @@ const [showUsernameModal, setShowUsernameModal] = useState(false);
 
   useEffect(() => {
     setFadeIn(false);
-    const t = setTimeout(() => setFadeIn(true), 150);
-    return() => clearTimeout(t);
+    setSceneScale(0.97);
+    const t1 = setTimeout(() => {setFadeIn(true); setSceneScale(1); }, 200);
+    return() => clearTimeout(t1);
   }, [scene?.id]);
 
   useEffect(() => {
