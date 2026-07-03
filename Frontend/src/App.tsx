@@ -153,7 +153,7 @@ const [showUsernameModal, setShowUsernameModal] = useState(false);
       setShowUsernameModal(true);
     }
   }} />;
-}
+
 
   if ( launched && !checkWebGL()) {
     return (
