@@ -14,6 +14,7 @@ import { audioEngine } from "./ui/audioEngine";
 import { Leaderboard } from "./ui/Leaderboard";
 import { Codex } from "./ui/Codex";
 import { UsernameModal } from "./ui/UsernameModal";
+import { PenroseDiagram } from "./ui/PenroseDiagram";
 
 
 function SceneProgress({ sceneId, act}: { sceneId: number, act?: number }) {
@@ -237,6 +238,10 @@ const [showUsernameModal, setShowUsernameModal] = useState(false);
       }}>🏆</button>
 
       <TitleCard show={(scene?.id ?? 0) === 1} />
+
+      {scene && !ended && (
+      <PenroseDiagram sceneId={scene.id}                  act={scene.act} />
+       )}
 
       <PhysicsSliderInline />
 
