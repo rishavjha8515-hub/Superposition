@@ -241,9 +241,7 @@ const [showUsernameModal, setShowUsernameModal] = useState(false);
       <TitleCard show={(scene?.id ?? 0) === 1} />
 
       {scene && !ended && (
-  <ErrorBoundary fallback={null}>
     <PenroseDiagram sceneId={scene.id} act={scene.act} />
-  </ErrorBoundary>
 )}
 
       <PhysicsSliderInline />
