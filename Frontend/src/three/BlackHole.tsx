@@ -14,8 +14,9 @@ export function BlackHole({ visual }: BlackHoleProps) {
   const outerRef = useRef<THREE.MeshBasicMaterial>(null);
   const innerRef = useRef<THREE.MeshBasicMaterial>(null);
   const glowRef = useRef<THREE.MeshBasicMaterial>(null);
+  const tiltRef = useRef(visual.diskTilt);
+  const diskGroupRef = useRef<THREE.Group>(null);
 
-  // Base warm palette each ring lerps toward — tinted by visual.diskColor
   const baseOuter = useRef(new THREE.Color("#ff4400"));
   const baseMid = useRef(new THREE.Color("#ff6600"));
   const baseInner = useRef(new THREE.Color("#ff8800"));
@@ -32,11 +33,16 @@ export function BlackHole({ visual }: BlackHoleProps) {
     if (groupRef.current) {
       const pulse = 1.0 + Math.sin(state.clock.elapsedTime * 0.6) * 0.015 * visual.ambientPulse;
       groupRef.current.scale.setScalar(pulse);
+      if (diskGroupRef.current) {
+  diskGroupRef.current.rotation.x = THREE.MathUtils.lerp(
+    diskGroupRef.current.rotation.x,
+    tiltRef.current,
+    Math.min(1, delta * 0.8)
+    );
+   }
     }
 
     const lerpSpeed = Math.min(1, delta * 1.5);
-    // Blend each ring's warm base color toward the scene's dynamic diskColor,
-    // so palette shifts between scenes without losing the warm gradient look.
     const tint = (base: THREE.Color, weight: number) =>
       base.clone().lerp(targetColor.current, weight);
 
@@ -45,7 +51,6 @@ export function BlackHole({ visual }: BlackHoleProps) {
     if (innerRef.current) innerRef.current.color.lerp(tint(baseInner.current, 0.4), lerpSpeed);
     if (diskRef.current) diskRef.current.color.lerp(tint(baseDisk.current, 0.3), lerpSpeed);
 
-    // Glow pulses brightness independently of color shift
     if (glowRef.current) {
       const glowPulse = 0.55 + Math.sin(state.clock.elapsedTime * 0.8) * 0.15 * visual.ambientPulse;
       glowRef.current.opacity = glowPulse * visual.diskBrightness;
@@ -53,8 +58,8 @@ export function BlackHole({ visual }: BlackHoleProps) {
   });
 
   return (
-    <group ref={groupRef}>
-      <group rotation={[1.3, 0, 0]}>
+    <group ref={diskGroupRef}>
+      <group rotation={[visual.diskTilt, 0, 0]}>
         <mesh>
           <ringGeometry args={[2.5, 4.5, 128]} />
           <meshBasicMaterial ref={outerRef} color="#ff4400" side={THREE.DoubleSide} transparent opacity={0.05} />
@@ -76,8 +81,6 @@ export function BlackHole({ visual }: BlackHoleProps) {
           <meshBasicMaterial color="#fff8e0" side={THREE.DoubleSide} transparent opacity={1.0} />
         </mesh>
       </group>
-
-      {/* Glow halo around the photon ring */}
       <mesh>
         <ringGeometry args={[1.46, 1.56, 128]} />
         <meshBasicMaterial ref={glowRef} color="#ffffff" side={THREE.DoubleSide} transparent opacity={0.7} />
