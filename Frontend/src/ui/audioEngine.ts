@@ -169,6 +169,36 @@ class AudioEngine {
     return this.muted;
   }
 
+  playChoiceSound() {
+    if (!this.ctx || this.muted) return;
+    const ctx = this.ctx;
+
+    const osc1 = ctx.createOscillator();
+    const osc2 = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc1.type = "sine";
+    osc1.frequency.setValueAtTime(880, ctx.currentTime);
+    osc1.frequency.exponentialRampToValueAtTime(440, ctx.currentTime + 0.08);
+
+    osc2.type = "sine";
+    osc2.frequency.setValueAtTime(1320, ctx.currentTime);
+    osc2.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 0.06);
+
+    gain.gain.setValueAtTime(0.12, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+
+    osc1.connect(gain);
+    osc2.connect(gain);
+    gain.connect(this.masterGain!);
+
+    osc1.start(ctx.currentTime);
+    osc1.stop(ctx.currentTime + 0.12);
+    osc2.start(ctx.currentTime);
+    osc2.stop(ctx.currentTime + 0.12);
+
+  }
+
   isStarted() {
     return this.started;
   }
