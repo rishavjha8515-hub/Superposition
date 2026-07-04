@@ -31,11 +31,27 @@ export function ChoiceList({ choices, disabled, onChoose }: ChoiceListProps) {
                 transition: "background 0.15s, border-color 0.15s",
                 backdropFilter: "blur(4px)",
             }}
+            onMouseEnter={(e) => {
+               (e.currentTarget as HTMLButtonElement).style.background = "rgba(125,211,252,0.12)";
+               (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(125,211,252,0.4)";
+               (e.currentTarget as HTMLButtonElement).style.color = "#e8f4ff";
+               (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 12px rgba(125,211,252,0.15)";
+            }}
+            onMouseLeave={(e) => {
+                (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.06)";
+                (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.14)";
+                (e.currentTarget as HTMLButtonElement).style.color = "#f0f4f8";
+                (e.currentTarget as HTMLButtonElement).style.boxShadow = "none";
+           }}
             onTouchCancel={(e) => {
                 (e.currentTarget as HTMLButtonElement).style.background = "rgba(125, 211, 252 0.15)";
+                (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(125,211,252,0.4)";
+                (e.currentTarget as HTMLButtonElement).style.boxShadow = "0 0 12px rgba(125,211,252,0.2)";
             }}
             onTouchEnd={(e) => {
                 (e.currentTarget as HTMLButtonElement).style.background = "rgba(255,255,255,0.06)";
+                (e.currentTarget as HTMLButtonElement).style.borderColor = "rgba(255,255,255,0.14)";
+                (e.currentTarget as HTMLButtonElement).style.boxShadow = "none";
             }}
             >
                 {choice.label}
