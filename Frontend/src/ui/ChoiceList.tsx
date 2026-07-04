@@ -11,7 +11,7 @@ export function ChoiceList({ choices, disabled, onChoose }: ChoiceListProps) {
   if (choices.length === 0) return null;
   
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem", marginTop: "1rem"}}>
+    <div style={{ display: "flex", flexDirection: "column", gap: "0.6rem", marginTop: "1rem",position: "relative", zIndex: 5}}>
         {choices.map((choice) => (
             <button 
             key={choice.id}

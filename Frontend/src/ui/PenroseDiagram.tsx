@@ -124,43 +124,49 @@ export function PenroseDiagram({ sceneId, act }: PenroseDiagramProps) {
 
   }, [sceneId, pos]);
 
-  return (
-    <div style={{
+return (
+  <div
+    style={{
       position: "fixed",
       bottom: "max(env(safe-area-inset-bottom), 12px)",
-      left: "14px",
-      zIndex: 6,
+      left: window.innerWidth < 640 ? "8px" : "14px",
+      zIndex: window.innerWidth < 640 ? 3 : 6,
       display: "flex",
       flexDirection: "column",
       gap: "0.2rem",
+      transform: window.innerWidth < 640 ? "scale(0.6)" : "scale(1)",
+      transformOrigin: "bottom left",
+      opacity: window.innerWidth < 640 ? 0.65 : 1,
+      pointerEvents: window.innerWidth < 640 ? "none" : "auto",
+    }}
+  >
+    <div style={{
+      fontSize: "0.55rem",
+      letterSpacing: "0.1em",
+      color: "rgba(125,211,252,0.4)",
+      textTransform: "uppercase",
+      textAlign: "center",
     }}>
-      <div style={{
-        fontSize: "0.55rem",
-        letterSpacing: "0.1em",
-        color: "rgba(125,211,252,0.4)",
-        textTransform: "uppercase",
-        textAlign: "center",
-      }}>
-        Penrose
-      </div>
-      <canvas
-        ref={canvasRef}
-        width={90}
-        height={90}
-        style={{
-          borderRadius: "8px",
-          border: "1px solid rgba(125,211,252,0.1)",
-          backdropFilter: "blur(4px)",
-        }}
-      />
-      <div style={{
-        fontSize: "0.55rem",
-        color: "rgba(125,211,252,0.5)",
-        textAlign: "center",
-        fontFamily: "monospace",
-      }}>
-        {pos.label}
-      </div>
+      Penrose
     </div>
-  );
+    <canvas
+      ref={canvasRef}
+      width={90}
+      height={90}
+      style={{
+        borderRadius: "8px",
+        border: "1px solid rgba(125,211,252,0.1)",
+        backdropFilter: "blur(4px)",
+      }}
+    />
+    <div style={{
+      fontSize: "0.55rem",
+      color: "rgba(125,211,252,0.5)",
+      textAlign: "center",
+      fontFamily: "monospace",
+    }}>
+      {pos.label}
+    </div>
+  </div>
+);
 }
