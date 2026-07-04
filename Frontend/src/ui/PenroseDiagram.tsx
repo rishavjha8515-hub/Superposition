@@ -1,4 +1,5 @@
 import { useEffect, useRef } from "react";
+import { useOrientation } from "../hooks/useOrientation";
 
 interface PenroseDiagramProps {
   sceneId: number;
@@ -34,6 +35,7 @@ const SCENE_POSITIONS: Record<number, { x: number; y: number; label: string }> =
 export function PenroseDiagram({ sceneId, act }: PenroseDiagramProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pos = SCENE_POSITIONS[sceneId] ?? SCENE_POSITIONS[1];
+  const { isSmallScreen, isLandscape } = useOrientation();
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -124,20 +126,28 @@ export function PenroseDiagram({ sceneId, act }: PenroseDiagramProps) {
 
   }, [sceneId, pos]);
 
-return (
+  return (
   <div
     style={{
       position: "fixed",
-      bottom: "max(env(safe-area-inset-bottom), 12px)",
-      left: window.innerWidth < 640 ? "8px" : "14px",
-      zIndex: window.innerWidth < 640 ? 3 : 6,
+      top: isLandscape && isSmallScreen ? "50%" : "auto",
+      bottom: isLandscape && isSmallScreen
+        ? "auto"
+        : "max(env(safe-area-inset-bottom), 12px)",
+      left: isLandscape && isSmallScreen ? "auto" : (isSmallScreen ? "8px" : "14px"),
+      right: isLandscape && isSmallScreen ? "8px" : "auto",
+      transform: isLandscape && isSmallScreen
+        ? "translateY(-50%) scale(0.55)"
+        : isSmallScreen
+        ? "scale(0.6)"
+        : "scale(1)",
+      transformOrigin: isLandscape && isSmallScreen ? "center right" : "bottom left",
+      zIndex: isSmallScreen ? 3 : 6,
       display: "flex",
       flexDirection: "column",
       gap: "0.2rem",
-      transform: window.innerWidth < 640 ? "scale(0.6)" : "scale(1)",
-      transformOrigin: "bottom left",
-      opacity: window.innerWidth < 640 ? 0.65 : 1,
-      pointerEvents: window.innerWidth < 640 ? "none" : "auto",
+      opacity: isSmallScreen ? 0.65 : 1,
+      pointerEvents: isSmallScreen ? "none" : "auto",
     }}
   >
     <div style={{
