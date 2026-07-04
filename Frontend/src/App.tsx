@@ -17,6 +17,7 @@ import { UsernameModal } from "./ui/UsernameModal";
 import { PenroseDiagram } from "./ui/PenroseDiagram";
 import { useOrientation } from "./hooks/useOrientation";
 import { Analytics } from "@vercel/analytics/react"
+import { SpeedInsights } from "@vercel/speed-insights/react"
 
 function SceneProgress({ sceneId, act}: { sceneId: number, act?: number }) {
   const actLabel = act === 1 ? "Act I - The Approach"
@@ -395,6 +396,7 @@ const { isSmallScreen, isLandscape } = useOrientation();
       )}
 
       <Analytics />
+      <SpeedInsights />
     </div>
   );
 }
