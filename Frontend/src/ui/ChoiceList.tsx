@@ -1,5 +1,6 @@
 import { HtmlHTMLAttributes } from "react";
 import type { SceneChoice } from "../api/client";
+import { audioEngine } from "./audioEngine";
 
 interface ChoiceListProps {
     choices: SceneChoice[];
@@ -16,7 +17,7 @@ export function ChoiceList({ choices, disabled, onChoose }: ChoiceListProps) {
             <button 
             key={choice.id}
             disabled={disabled}
-            onClick={() =>  { if (navigator.vibrate) navigator.vibrate(50);onChoose(choice.id); }}
+            onClick={() =>  { if (navigator.vibrate) navigator.vibrate(50);audioEngine.playChoiceSound(); onChoose(choice.id); }}
             style={{
                 textAlign: "left",
                 padding: "0.85rem 1rem",
