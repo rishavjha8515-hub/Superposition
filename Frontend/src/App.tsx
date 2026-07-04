@@ -16,7 +16,7 @@ import { Codex } from "./ui/Codex";
 import { UsernameModal } from "./ui/UsernameModal";
 import { PenroseDiagram } from "./ui/PenroseDiagram";
 import { useOrientation } from "./hooks/useOrientation";
-
+import { Analytics } from "@vercel/analytics/next"
 
 function SceneProgress({ sceneId, act}: { sceneId: number, act?: number }) {
   const actLabel = act === 1 ? "Act I - The Approach"
