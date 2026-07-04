@@ -66,6 +66,10 @@ export function LandingPage({ onEnter }: LandingPageProps) {
           opacity: visible ? 1 : 0,
           transform: visible ? "translateY(0)" : "translateY(20px)",
           transition: "opacity 1.5s ease, transform 1.5s ease",
+          maxHeight: "100vh",
+          overflowY: "auto",
+          padding:"1.5rem 1rem",
+          boxSizing: "border-box",
         }}
       >
         <div style={{
