@@ -211,7 +211,8 @@ export function LandingPage({ onEnter }: LandingPageProps) {
                 </div>
 
                 <div style={{ marginTop: "0.7rem", fontSize: "0.6rem", color: "rgba(186,214,235,0.3)" }}>
-                  Tap on icon button to dismiss
+                  Tap on icon button to dismiss.
+                  If playing on your phone,please rotate it.
                 </div>
               </div>
             )}
