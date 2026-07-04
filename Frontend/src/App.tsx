@@ -15,6 +15,7 @@ import { Leaderboard } from "./ui/Leaderboard";
 import { Codex } from "./ui/Codex";
 import { UsernameModal } from "./ui/UsernameModal";
 import { PenroseDiagram } from "./ui/PenroseDiagram";
+import { useOrientation } from "./hooks/useOrientation";
 
 
 function SceneProgress({ sceneId, act}: { sceneId: number, act?: number }) {
@@ -124,6 +125,7 @@ export default function App() {
   localStorage.getItem("superposition_username")
 );
 const [showUsernameModal, setShowUsernameModal] = useState(false);
+const { isSmallScreen, isLandscape } = useOrientation();
 
   useEffect(() => {
     if (launched && !sessionId) startGame();
