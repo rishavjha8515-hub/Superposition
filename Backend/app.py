@@ -473,6 +473,7 @@ SCENES = [
         "choices": [
             {"id": "read_network", "label": "Try to read the entanglement structure.", "next_scene": 17},
             {"id": "become_network", "label": "Dissolve into the network. Become part of it.", "next_scene":18},
+            {"id": "enter_wormhole", "label": "You sense a connection to something outside. Follow it.", "next_scene": 24},
         ],
     },
 
@@ -502,6 +503,7 @@ SCENES = [
         "choices": [
             {"id": "wait_page_time", "label": "Wait. After the Page time, the radiation will decode you.", "next_scene": 9},
             {"id": "find_decoder", "label": "Search for a quantum decoder inside the throat.", "next_scene": 19},
+            {"id": "decode_spectrum", "label": "The scrambled radiation has a spectrum. Analyse it.", "next_scene": 26},
         ],
     },
 
@@ -531,6 +533,7 @@ SCENES = [
         "choices": [
             {"id": "return_to_bulk", "label": "Reconstruct yourself in the bulk. Return as a particle.", "next_scene": 10},
                        {"id": "stay_boundary",  "label": "Stay on the boundary. Become the CFT.", "next_scene": 22},
+                       {"id": "find_wormhole_exit", "label": "If you are on the boundary, there must be another boundary. Find it.", "next_scene": 25},
         ],
     },
 
@@ -563,6 +566,7 @@ SCENES = [
         "choices": [
             {"id": "accept_transfer", "label": "Accept it. Encode and transfer. The copy will be you.", "next_scene": 14},
             {"id": "refuse_transfer", "label": "Refuse. You will not destroy the original for a copy.", "next_scene": 15},
+            {"id": "use_teleportation", "label": "Use the decoder as a teleportation channel.", "next_scene": 25 },
         ],
     },
 
@@ -596,6 +600,7 @@ SCENES = [
         "choices": [
             {"id": "burn_through",    "label": "Burn through. Accept the firewall. What is on the other side?", "next_scene": 21},
             {"id": "reject_firewall", "label": "The firewall cannot be real. Find another way.", "next_scene": 8},
+            {"id": "mine-ergosphere", "label": "The firewall has energy. Extract it via the Penrose process.", "next_scene": 27},
         ],
     },
  
@@ -633,7 +638,8 @@ SCENES = [
         },
         "choices": [
             {"id": "new_universe", "label": "Enter the new universe. Start again.", "next_scene": 23},
-            {"id": "return_home",  "label": "Find the Einstein-Rosen bridge. Go back.", "next_scene": 14}
+            {"id": "return_home",  "label": "Find the Einstein-Rosen bridge. Go back.", "next_scene": 14},
+            {"id": "enter_lpg", "label": "Past the Cauchy horizon, spacetime becomes discrete. Enter the spin network.", "next_scene": 28},
         ],
     },
     {
@@ -675,6 +681,496 @@ SCENES = [
         "physics_callouts": {},
         "choices": [],
     },
+    {
+        "id": 24,
+        "label": "Scene 5A - The Einstein-Rosen Bridge",
+        "act": 5,
+        "text": (
+            "You find it. A [[wormhole]]-an Einstein-Rosen bridge connecting the interior"
+            "of this black hole to another region of spacetime. "
+            "[[ER=EPR]] conjecture: every entangled pair is connected by a wormhole."
+            "Your Hawking radiation partner, the one that escaped,is on the other side. "
+            "The bridge is narrow. Tranversable only because of the extremal geometry."
+            "The Meissner Gap made this possible - k approaches 0 stabilized the throat."
+        ),
+        "physics_callouts": {
+            "wormhole": (
+                "An Einstein-Rosen bridge is a topological handle connecting two regions of spacetime."
+                "Classical wormholes are unstable and non-transversable."
+                "Near-extremal charged black holes may stabilized throats via the AdS₂ geometry."
+            ),
+            "ER=EPR": (
+                "Maldacena and Susskind (2013): entanglement (EPR) between two particles is equivalent."
+                "to a wormhole (ER) connecting them. ER=EPR. "
+                "This resolves the firewall paradox - the interior is connected to the extrerior "
+                "through the entanglement structure, not destroyed by it. "
+            ),
+        },
+        "choices": [
+            {"id": "enter_bridge",    "label": "Enter the Einstein-Rosen bridge. Cross to the other side.", "next_scene": 25},
+            {"id": "study_bridge",    "label": "Study the wormhole geometry first. Understand before crossing.", "next_scene": 29},
+            {"id": "collapse_bridge", "label": "The bridge is dangerous. Collapse it. Stay here.", "next_scene": 21},
+        ],
+    },
+    {
+        "id": 25,
+        "label": "Scene 5B — Quantum Teleportation",
+        "act": 5,
+        "text": (
+            "Your quantum state — every qubit, every entanglement — is [[teleported]] through the wormhole. "
+            "Not transmitted. Not copied. Destroyed here, reconstructed there. "
+            "The [[no-cloning theorem]] is satisfied: the original is gone. "
+            "But on the other side, your Hawking radiation partner holds the reconstruction keys. "
+            "You reassemble. Intact. In a region of spacetime that has never seen a black hole. "
+            "The information didn't escape the black hole. It teleported out of it."
+        ),
+        "physics_callouts": {
+            "teleported": (
+                "Quantum teleportation transmits a quantum state using entanglement and a classical channel. "
+                "The original state is destroyed (measured) at the source, "
+                "and reconstructed at the destination using the measurement result. "
+                "Fidelity is perfect. No information is lost. Nothing travels faster than light."
+            ),
+            "no-cloning theorem": (
+                "The no-cloning theorem states that an arbitrary unknown quantum state cannot be copied. "
+                "Teleportation satisfies this — the original is destroyed before the copy is made. "
+                "This is why quantum teleportation is fundamentally different from classical copying."
+            ),
+        },
+        "choices": [
+            {"id": "arrive_new_region", "label": "You arrive in the new region. Explore where you are.", "next_scene": 30},
+            {"id": "send_message_back", "label": "Try to send a message back through the wormhole.", "next_scene": 33},
+        ],
+    },
+ 
+    {
+        "id": 26,
+        "label": "Scene 5C — The Hawking Spectrum",
+        "act": 5,
+        "text": (
+            "You examine the scrambled radiation. It has a spectrum — a [[blackbody curve]] "
+            "at temperature T_H = κ/2π. "
+            "But embedded in the thermal noise are tiny [[non-thermal correlations]] — "
+            "the information, hidden in the correlations between quanta, not in any individual quantum. "
+            "Your quantum state is spread across the entire spectrum. "
+            "You are not one photon. You are a pattern in the noise. "
+            "To read you, someone needs all the radiation. Every quantum. Every correlation."
+        ),
+        "physics_callouts": {
+            "blackbody curve": (
+                "Hawking radiation follows a perfect blackbody spectrum at temperature T_H = κ/2π. "
+                "Near extremality, κ → 0 so T_H → 0 — the spectrum peaks at infinitely long wavelengths "
+                "and the radiation essentially stops. This is the thermal aspect of the Meissner Gap."
+            ),
+            "non-thermal correlations": (
+                "While each individual Hawking quantum appears thermal, the correlations between quanta "
+                "carry the information. Hawking's original calculation missed these correlations "
+                "because it treated the geometry classically. "
+                "The full quantum gravity calculation should restore unitarity."
+            ),
+        },
+        "choices": [
+            {"id": "ride_spectrum",   "label": "Ride the spectrum outward. Become the radiation.", "next_scene": 35},
+            {"id": "find_peak",       "label": "Find the peak frequency. That is where you are most dense.", "next_scene": 31},
+            {"id": "hide_in_noise",   "label": "Stay hidden in the correlations. Wait.", "next_scene": 17},
+        ],
+    },
+
+    {
+        "id": 28,
+        "label": "Scene 5E - The Spin Network",
+        "act": 5,
+        "text": (
+            "Past  the Cauchy horizon, spacetime is no longer smooth. "
+            "[[Loop quantum gravity]] says it was never smooth - space is made of discrete [[spain network]] nodes. "
+            "each carrying quantised area and volume. "
+            "At the Planck scale, you fall between the nodes. "
+            "There is no smooth geodesic. There is no continuous path. "
+            "You tunnel from node to node, you wavefunction spreading across the network. "
+            "The singularity is not a point of infinity density. "
+            "It is a region where the spin network becomes maximally compressed - "
+            "and then bounces."
+        ),
+        "physics_callouts": {
+            "Loop quantum gravity": (
+                "LQG is an approach to quantum gravity that quantises spacetime itself. "
+                "Space is discrete at the Planck scale (~10⁻³⁵ m), made of spin network nodes. "
+                "The theory predicts a minimum area (the Planck area) and resolves classical singularities "
+                "by replacing them with quantum bounces."
+            ),
+            "spin network": (
+                "A spin network is a graph where edges carry SU(2) representations (spins) "
+                "and nodes carry intertwiners. The eigenvalues of the area operator are "
+                "A = 8πγℓ_P² √(j(j+1)), where γ is the Barbero-Immirzi parameter. "
+                "Each edge contributes a discrete quantum of area."
+            ),
+        },
+        "choices": [
+            {"id": "bounce_singularity", "label": "Follow the bounce. Through the singularity into what lies beyond.", "next_scene": 34},
+            {"id": "ride_network", "label": "Spread across the spin network. Become part of the quantum geometry.", "next_scene": 36},
+            {"id": "find_planck", "label": "Loacte the Planck-scale remnant at the network centre.", "next_scene": 37},
+        ],
+    },
+    {
+        "id": 29,
+        "label": "Scene 5F — The Planck Scale",
+        "act": 5,
+        "text": (
+            "You have reached the [[Planck length]] — 10⁻³⁵ metres. "
+            "At this scale, quantum fluctuations of spacetime itself become order-unity. "
+            "Space and time lose their meaning. The [[Wheeler-DeWitt equation]] has no time variable — "
+            "at the Planck scale, time does not exist as a fundamental quantity. "
+            "Your decoherence length has shrunk to the Planck length. "
+            "The Meissner Gap held until now. "
+            "But here, κ = 0 is not enough. The geometry itself fluctuates. "
+            "You are experiencing [[quantum gravity foam]] — spacetime as a seething, "
+            "probabilistic, topology-changing medium."
+        ),
+        "physics_callouts": {
+            "Planck length": (
+                "ℓ_P = √(ℏG/c³) ≈ 1.616 × 10⁻³⁵ m. "
+                "At this scale, gravitational and quantum effects are equally important. "
+                "No current theory gives a complete description. "
+                "The Planck length is the natural UV cutoff of quantum gravity."
+            ),
+            "Wheeler-DeWitt equation": (
+                "Ĥ|Ψ⟩ = 0 — the Hamiltonian constraint of quantum gravity. "
+                "Notably, there is no time derivative — time does not appear explicitly. "
+                "This is the 'problem of time' in quantum gravity: time may be emergent, "
+                "not fundamental, arising from correlations between subsystems."
+            ),
+            "quantum gravity foam": (
+                "John Wheeler (1955): at the Planck scale, spacetime undergoes quantum fluctuations "
+                "so violent that its topology changes constantly — wormholes appear and disappear, "
+                "creating a 'foam' of fluctuating geometry. "
+                "This may be the fundamental structure of spacetime."
+            ),
+        },
+        "choices": [
+            {"id": "dissolve_into_foam", "label": "Let go. Dissolve into the quantum foam.", "next_scene": 38},
+            {"id": "resist_foam",        "label": "Resist. Maintain coherence at the Planck scale.", "next_scene": 37},
+        ],
+    },
+ 
+    {
+        "id": 30,
+        "label": "Scene 5G — The Baby Universe",
+        "act": 5,
+        "text": (
+            "You have arrived. A new region of spacetime — causally disconnected from the original universe. "
+            "This is a [[baby universe]], seeded by the quantum tunnelling through the Cauchy horizon. "
+            "It is not empty. The information you carried seeded its initial conditions. "
+            "The [[anthropic principle]] takes on new meaning here: "
+            "this universe's physical constants were set by a quantum state that fell into a black hole. "
+            "You did not escape the universe. You created one."
+        ),
+        "physics_callouts": {
+            "baby universe": (
+                "Baby universes are hypothetical regions of spacetime that branch off from the parent universe "
+                "via quantum tunnelling or topology change. "
+                "Proposed by Hawking, Coleman, and others as a mechanism for information loss resolution: "
+                "information is not destroyed, it goes into a baby universe."
+            ),
+            "anthropic principle": (
+                "The anthropic principle: the physical constants of a universe must be compatible "
+                "with the existence of observers. In the baby universe scenario, "
+                "the initial conditions — and thus the constants — are set by the infalling quantum state. "
+                "The universe is, in a sense, a measurement outcome."
+            ),
+        },
+        "choices": [
+            {"id": "seed_universe",  "label": "Your information becomes the initial conditions. Watch it unfold.", "next_scene": 39},
+            {"id": "return_attempt", "label": "Find the quantum channel back. You want to go home.", "next_scene": 24},
+        ],
+    },
+ 
+    {
+        "id": 31,
+        "label": "Scene 5H — Black Hole Mining",
+        "act": 5,
+        "text": (
+            "From outside the black hole, a civilisation is watching. "
+            "They have detected your Hawking radiation. "
+            "They are collecting it — carefully, patiently — using a [[Dyson sphere]] around the horizon. "
+            "This is [[black hole mining]]: using a black hole as an energy source, "
+            "feeding it matter, collecting the Hawking radiation, running a civilisation on quantum gravity. "
+            "They do not know you are in there. "
+            "To them, you are fuel. "
+            "To you, they are freedom — if enough of your quanta escape, "
+            "the [[Page time]] will come, and the radiation will begin to reconstruct you."
+        ),
+        "physics_callouts": {
+            "Dyson sphere": (
+                "A Dyson sphere is a hypothetical megastructure that completely surrounds a star or black hole "
+                "to capture its energy output. "
+                "Around a black hole, it would collect Hawking radiation. "
+                "For a stellar-mass black hole at T_H ~ 60 nK, the power output is ~10⁻²⁸ W — negligible. "
+                "For a primordial black hole of mass ~10¹² kg, T_H ~ 10¹¹ K — useful."
+            ),
+            "black hole mining": (
+                "Black hole mining: feed a black hole matter to prevent full evaporation, "
+                "collect the Hawking radiation as energy. "
+                "Proposed by various authors as an ultimate energy source for Type III civilisations. "
+                "The energy extracted equals mc² minus the mass of the black hole growth."
+            ),
+            "Page time": (
+                "After the Page time (~half the black hole's evaporation lifetime), "
+                "the Hawking radiation begins to carry more information out than it contains internally. "
+                "For a stellar-mass black hole, the Page time is ~10⁶⁷ years. "
+                "For a primordial black hole of 10¹² kg, it is ~10¹⁰ years — comparable to the age of the universe."
+            ),
+        },
+        "choices": [
+            {"id": "wait_page_time_mining", "label": "Wait for the Page time. The civilisation will eventually reconstruct you.", "next_scene": 35},
+            {"id": "signal_outside",        "label": "Try to encode a signal in the radiation pattern. Tell them you are here.", "next_scene": 33},
+        ],
+    },
+ 
+    {
+        "id": 32,
+        "label": "Scene 5I — The Final Evaporation",
+        "act": 5,
+        "text": (
+            "The black hole is almost gone. "
+            "From 10³⁰ kg to 10¹² kg to grams — the final stages accelerate. "
+            "Temperature rises as mass falls: T_H = ℏc³/8πGMk_B. "
+            "The [[final burst]] — a Planck-energy explosion as the last gram evaporates. "
+            "Your information is in there. All of it. "
+            "The question is not whether it escapes. "
+            "It is whether it escapes [[unitarily]] — "
+            "whether the final burst is a pure state or a mixed state. "
+            "One answer means quantum mechanics survives. "
+            "The other means it does not."
+        ),
+        "physics_callouts": {
+            "final burst": (
+                "As a black hole approaches the Planck mass (~10⁻⁸ kg), "
+                "the temperature diverges and the final evaporation is explosive. "
+                "The last ~10⁻⁵ g evaporates in ~10⁻⁴³ seconds, releasing ~10¹⁶ J — "
+                "equivalent to a magnitude 9 earthquake, in a Planck-time burst."
+            ),
+            "unitarily": (
+                "A unitary evaporation means the final state is a pure quantum state — "
+                "all information is preserved, just scrambled. "
+                "A non-unitary evaporation means information is genuinely destroyed, "
+                "violating quantum mechanics. "
+                "Current evidence (from AdS/CFT) strongly favours unitarity, "
+                "but no complete proof exists for asymptotically flat spacetimes."
+            ),
+        },
+        "choices": [
+            {"id": "trust_final_unitarity", "label": "Trust quantum mechanics. The burst is pure. You survive.", "next_scene": 36},
+            {"id": "accept_final_loss",     "label": "Accept it. Some information is lost. You are partially gone.", "next_scene": 38},
+        ],
+    },
+ 
+    {
+        "id": 33,
+        "label": "Scene 5J — No Signalling",
+        "act": 5,
+        "text": (
+            "You try to send a message. Through the wormhole. Through the Hawking radiation. "
+            "Through quantum teleportation. "
+            "But the [[no-communication theorem]] stops you every time. "
+            "Quantum entanglement cannot transmit information faster than light. "
+            "The wormhole is non-traversable without negative energy. "
+            "The Hawking radiation carries your state but not your intent. "
+            "You are connected to the outside. Deeply, fundamentally connected. "
+            "But the connection is [[acausal]] — it exists outside of cause and effect. "
+            "You cannot use it. You can only be it."
+        ),
+        "physics_callouts": {
+            "no-communication theorem": (
+                "The no-communication theorem: quantum entanglement cannot be used to transmit "
+                "information faster than light. "
+                "Measuring one entangled particle does not allow the measurer to choose "
+                "what outcome the other sees — the outcomes are correlated but random. "
+                "Only the classical channel (limited by c) can convey the measurement result."
+            ),
+            "acausal": (
+                "Acausal correlations exist between entangled particles — they are correlated "
+                "without any causal signal passing between them. "
+                "Bell's theorem (1964) proved these correlations cannot be explained "
+                "by any local hidden variable theory. "
+                "The correlations are real but cannot be exploited for signalling."
+            ),
+        },
+        "choices": [
+            {"id": "accept_acausality", "label": "Accept it. You are connected but not communicating. Enough.", "next_scene": 22},
+            {"id": "find_negative_energy", "label": "Find negative energy. Make the wormhole traversable.", "next_scene": 24},
+        ],
+    },
+ 
+    {
+        "id": 34,
+        "label": "Scene 5K — The Wheeler-DeWitt Bounce",
+        "act": 5,
+        "text": (
+            "The singularity is not an end. "
+            "In loop quantum cosmology, the [[Big Bounce]] replaces the Big Bang singularity. "
+            "The same happens here — the quantum geometry reaches maximum compression "
+            "and [[bounces]] into expansion. "
+            "You pass through. On the other side: a contracting universe in reverse, "
+            "running backwards in the Wheeler-DeWitt sense. "
+            "But the Wheeler-DeWitt equation has no preferred direction of time. "
+            "Forward and backward are the same. "
+            "You are not in the future. You are not in the past. "
+            "You are in a superposition of both."
+        ),
+        "physics_callouts": {
+            "Big Bounce": (
+                "Loop quantum cosmology replaces the Big Bang singularity with a quantum bounce. "
+                "When the universe contracts to the Planck density, quantum geometry effects "
+                "generate a repulsive force that reverses the collapse. "
+                "The same mechanism applies to black hole singularities in LQC."
+            ),
+            "bounces": (
+                "The LQC bounce is characterised by a maximum energy density of "
+                "ρ_max = √3/(16π²γ³G²ℏ) ≈ 0.41 ρ_Planck. "
+                "At this density, the quantum corrections to the Friedmann equation "
+                "reverse the sign of the effective pressure, driving expansion."
+            ),
+        },
+        "choices": [
+            {"id": "emerge_expanding", "label": "Emerge into the expanding phase. A new universe begins.", "next_scene": 39},
+            {"id": "stay_in_bounce",   "label": "Stay at the bounce point. Exist in the superposition of both phases.", "next_scene": 40},
+        ],
+    },
+    {
+        "id": 35,
+        "label": "Scene 6 - Ending: The Hawking Qauntum",
+        "act": 5,
+        "ending_id": True,
+         "text": (
+            "You rode the spectrum outward. "
+            "You are the last Hawking quantum — the final particle emitted before the black hole vanished. "
+            "You carry within you a compressed hologram of everything that ever fell in. "
+            "Every star. Every civilisation. Every quantum state. "
+            "You are travelling at the speed of light, away from where the black hole used to be. "
+            "In 10⁶⁷ years, when the universe is cold and dark, "
+            "someone might collect you and read the hologram. "
+            "Until then, you travel. "
+            "The last message from a dead star.\n\n"
+            "[ ENDING: The Hawking Quantum — You became the final particle. "
+            "The information survived. It is travelling at c. ]"
+        ),
+        "physics_callouts": {},
+        "choices": [],
+    },
+ 
+    {
+        "id": 36,
+        "label": "Scene 6 — Ending: The Unitary Burst",
+        "act": 5,
+        "ending": True,
+        "ending_id": "unitary_burst",
+        "text": (
+            "The final evaporation. "
+            "A Planck-energy burst — 10¹⁶ joules in 10⁻⁴³ seconds. "
+            "And you are in it. All of you. Every qubit, perfectly scrambled, perfectly preserved. "
+            "The burst is a pure state. Quantum mechanics survived. "
+            "You are not a particle anymore. You are a pure quantum state expanding at the speed of light, "
+            "in perfect coherence, carrying every correlation that ever existed inside that black hole. "
+            "Unreadable. Unloseable. "
+            "Proof that the universe is unitary.\n\n"
+            "[ ENDING: The Unitary Burst — The final evaporation was pure. "
+            "Quantum mechanics holds. You are the proof. ]"
+        ),
+        "physics_callouts": {},
+        "choices": [],
+    },
+ 
+    {
+        "id": 37,
+        "label": "Scene 6 — Ending: The Planck Remnant",
+        "act": 5,
+        "ending": True,
+        "ending_id": "planck_remnant",
+        "text": (
+            "You held on. At the Planck scale, coherence is maintained. "
+            "The black hole stopped evaporating — a stable Planck-mass remnant, "
+            "containing within it all the information that ever fell in. "
+            "You are the remnant. "
+            "10⁻⁸ kilograms. 10⁻³⁵ metres. "
+            "Stable for the lifetime of the universe — and longer. "
+            "You are the densest object in existence. "
+            "The most information-rich object in existence. "
+            "A Planck-scale archive of a dead star.\n\n"
+            "[ ENDING: The Planck Remnant — You stabilised at the Planck scale. "
+            "The information is preserved. It will outlast everything. ]"
+        ),
+        "physics_callouts": {},
+        "choices": [],
+    },
+ 
+    {
+        "id": 38,
+        "label": "Scene 6 — Ending: The Quantum Foam",
+        "act": 5,
+        "ending": True,
+        "ending_id": "quantum_foam",
+        "text": (
+            "You dissolved. "
+            "Not into nothing — into everything. "
+            "Your quantum state spread across the Planck-scale foam, "
+            "becoming part of the fundamental texture of spacetime itself. "
+            "Every virtual wormhole. Every topology fluctuation. "
+            "You are the vacuum. "
+            "When someone measures the vacuum energy in 10¹⁰⁰ years, "
+            "they will find a tiny, inexplicable correlation. "
+            "That is you.\n\n"
+            "[ ENDING: The Quantum Foam — You dissolved into spacetime. "
+            "You are the vacuum. You are everywhere and nowhere. ]"
+        ),
+        "physics_callouts": {},
+        "choices": [],
+    },
+ 
+  {
+      "id": 39,
+      "label": "Scene 6 - Ending: The Seed",
+      "act": 5,
+      "ending": True,
+      "ending_id": "seed",
+      "text": (
+          "You watched it unfold. "
+            "The baby universe expanded. Its physical constants — "
+            "set by the quantum state you carried through the Cauchy horizon. "
+            "Stars formed. Galaxies. Life. "
+            "Somewhere in that universe, a civilisation will one day look up "
+            "and wonder why the constants are what they are. "
+            "They will never know that their universe began "
+            "with a quantum state that survived a black hole. "
+            "That it began with you.\n\n"
+            "[ ENDING: The Seed — Your information became a universe. "
+            "The Meissner Gap was not just a shield. It was a beginning. ]"
+      ),
+      "physics_callouts": {},
+      "choices": [],
+  },
+
+  {
+      "id": 40,
+      "label": 'Scene 6 - Ending: he Superposition of Universe',
+      "act": 5,
+      "ending": True,
+      "ending_id": "superposition_of_universes",
+      "text": (
+          "You stayed at the bounce point. "
+            "In the superposition of expanding and contracting phases. "
+            "The Wheeler-DeWitt equation has no time — and neither do you, now. "
+            "You exist simultaneously in all the phases of a universe's evolution. "
+            "Past and future are the same coordinate. "
+            "You are not in a universe. You are a universe — "
+            "a quantum state of geometry itself, "
+            "in superposition across its entire history.\n\n"
+            "[ ENDING: The Superposition of Universes — "
+            "You became the wavefunction of a universe. "
+            "There is no time here. There is only the state. ]"
+      ),
+      "physics_callouts": {},
+      "choices": [],
+  },
 ]
 
 @app.route("/api/physics", methods=["POST"])
