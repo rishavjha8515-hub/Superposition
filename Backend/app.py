@@ -776,6 +776,39 @@ SCENES = [
         ],
     },
 
+     {
+        "id": 27,
+        "label": "Scene 5D — The Penrose Process",
+        "act": 5,
+        "text": (
+            "The firewall has energy — more than you need. "
+            "In a rotating black hole, the [[ergosphere]] allows energy extraction. "
+            "The [[Penrose process]]: split a particle inside the ergosphere. "
+            "One part falls in with negative energy. The other escapes with more energy than it started with. "
+            "You are both parts simultaneously — a quantum superposition of falling and escaping. "
+            "The black hole loses mass. You gain energy. "
+            "This is not a violation of thermodynamics. It is thermodynamics, applied to spacetime itself."
+        ),
+        "physics_callouts": {
+            "ergosphere": (
+                "In a rotating (Kerr) black hole, the ergosphere is a region outside the event horizon "
+                "where spacetime itself rotates faster than light. "
+                "Objects inside the ergosphere cannot remain stationary — they are dragged along. "
+                "But they can still escape, unlike objects inside the event horizon."
+            ),
+            "Penrose process": (
+                "Roger Penrose (1969): a particle in the ergosphere can split. "
+                "If one fragment has negative energy (allowed in the ergosphere), "
+                "the other escapes with more energy than the original. "
+                "The black hole's rotational energy decreases. Maximum efficiency: 20.7% for Kerr."
+            ),
+        },
+        "choices": [
+            {"id": "extract_energy",  "label": "Execute the Penrose process. Extract the energy and escape.", "next_scene": 32},
+            {"id": "superradiance",   "label": "Use superradiance — amplify a wave instead of a particle.", "next_scene": 29},
+        ],
+    },
+
     {
         "id": 28,
         "label": "Scene 5E - The Spin Network",
